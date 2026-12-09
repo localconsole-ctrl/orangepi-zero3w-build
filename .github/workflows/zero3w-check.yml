@@ -1,0 +1,24 @@
+name: zero3w-check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Disk and memory
+        run: |
+          df -h
+          free -h
+      - name: Clone Orange Pi SDK (next branch)
+        run: git clone --depth 1 --branch next https://github.com/orangepi-xunlong/orangepi-build.git sdk
+      - name: Check Zero 3W board config
+        run: |
+          ls sdk/external/config/boards/orangepizero3w.conf
+          cat sdk/external/config/boards/orangepizero3w.conf
+      - name: Check sun60iw2 family config
+        run: grep -i zero3w sdk/external/config/sources/families/sun60iw2.conf
+      - name: SDK size
+        run: du -sh sdk
